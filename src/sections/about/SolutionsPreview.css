@@ -1,0 +1,29 @@
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.solutions-grid > li,
+.solutions-grid__item {
+  height: 100%;
+}
+
+.solutions__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-7);
+}
+
+@media (max-width: 760px) {
+  .solutions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solutions__cta .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,88 @@
+.vm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.vm-grid__item {
+  height: 100%;
+}
+
+.vm-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-7);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.vm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.vm-card p {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.vm-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-md);
+}
+
+/* Vision: light card with a green accent */
+.vm-card--vision {
+  background-color: var(--color-white);
+  border-top: 4px solid var(--color-green);
+}
+
+.vm-card--vision .vm-card__icon {
+  color: var(--color-navy);
+  background-color: rgb(144 204 115 / 0.22);
+}
+
+/* Mission: deep navy card */
+.vm-card--mission {
+  color: var(--color-text-on-dark);
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.vm-card--mission .vm-card__title {
+  color: var(--color-white);
+}
+
+.vm-card--mission .vm-card__icon {
+  color: var(--color-navy);
+  background-color: var(--color-green);
+}
+
+@media (max-width: 760px) {
+  .vm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vm-card {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .vm-card p {
+    font-size: var(--fs-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-card:hover {
+    transform: none;
+  }
+}
