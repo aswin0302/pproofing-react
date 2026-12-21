@@ -1,0 +1,32 @@
+.overview {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+  gap: var(--space-8);
+}
+
+.overview .section-heading {
+  margin-bottom: 0;
+}
+
+.overview__text {
+  max-width: 40rem;
+  --flow-space: var(--space-4);
+}
+
+.overview__text p {
+  font-size: var(--fs-lg);
+}
+
+@media (max-width: 1024px) {
+  .overview {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 640px) {
+  .overview__text p {
+    font-size: var(--fs-base);
+  }
+}

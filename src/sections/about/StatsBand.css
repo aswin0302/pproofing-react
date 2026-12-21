@@ -1,0 +1,96 @@
+.stats {
+  padding-block: var(--space-8);
+  border-block: 1px solid var(--color-border);
+}
+
+.stats__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Fewer than four published figures stay evenly spaced */
+.stats__list--1 { grid-template-columns: 1fr; }
+.stats__list--2 { grid-template-columns: repeat(2, 1fr); }
+.stats__list--3 { grid-template-columns: repeat(3, 1fr); }
+
+.stats__item {
+  position: relative;
+  padding: var(--space-2) var(--space-5);
+  text-align: center;
+}
+
+/* Thin vertical dividers on desktop */
+.stats__item + .stats__item::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 0;
+  width: 1px;
+  background-color: var(--color-border);
+}
+
+.stats__value {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 1.8rem + 2.6vw, 3.75rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.1;
+  letter-spacing: var(--ls-tight);
+  color: var(--color-slate);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Short green accent under the number */
+.stats__value::after {
+  content: '';
+  display: block;
+  width: 2.25rem;
+  height: 3px;
+  margin: var(--space-3) auto 0;
+  background-color: var(--color-green);
+  border-radius: var(--radius-pill);
+}
+
+.stats__label {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-heading);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--color-navy);
+}
+
+.stats__note {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+}
+
+/* Tablet and mobile: two columns, no vertical dividers */
+@media (max-width: 1024px) {
+  .stats {
+    padding-block: var(--space-7);
+  }
+
+  .stats__list,
+  .stats__list--3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6) var(--space-4);
+  }
+
+  .stats__item + .stats__item::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats__item {
+    padding-inline: var(--space-2);
+  }
+
+  .stats__list--1 {
+    grid-template-columns: 1fr;
+  }
+}

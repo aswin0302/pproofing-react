@@ -1,0 +1,120 @@
+.specs__wrap {
+  overflow: hidden;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+.specs-table th,
+.specs-table td {
+  padding: var(--space-4) var(--space-5);
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.specs-table thead th {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-white);
+  background-color: var(--color-navy);
+  border-bottom: 0;
+}
+
+.specs-table tbody th {
+  width: 28%;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  color: var(--color-navy);
+  background-color: var(--color-bg);
+}
+
+.specs-table tbody tr:last-child th,
+.specs-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Colour list */
+.colours {
+  margin-top: var(--space-7);
+}
+
+.colours__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-h4);
+}
+
+.colours__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colours__list li {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--color-navy);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+/* Mobile: stack each row so nothing scrolls sideways */
+@media (max-width: 640px) {
+  .specs-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .specs-table,
+  .specs-table tbody,
+  .specs-table tr,
+  .specs-table th,
+  .specs-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .specs-table tbody th {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .specs-table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .specs-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: var(--space-1);
+    font-family: var(--font-heading);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+
+  .specs-table tbody tr:last-child td:last-child {
+    border-bottom: 0;
+  }
+
+  .specs-table tbody tr:not(:last-child) td:last-child {
+    border-bottom: 8px solid var(--color-bg);
+  }
+}

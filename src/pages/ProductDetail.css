@@ -1,0 +1,10 @@
+/* Content sections share the standard section spacing and alternate white / background.
+   The hero is the first <section> (background colour), so the first content
+   section is white, whichever optional sections a product includes. */
+.product-detail > .detail-section {
+  padding-block: var(--section-padding);
+}
+
+.product-detail > .detail-section:nth-of-type(even) {
+  background-color: var(--color-white);
+}
