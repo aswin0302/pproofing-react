@@ -1,0 +1,36 @@
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 44rem;
+  margin-bottom: var(--space-7);
+}
+
+.section-heading--center {
+  align-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-heading__description {
+  margin: 0;
+}
+
+/* Dark (navy) sections */
+.section-heading--light .eyebrow {
+  color: var(--color-green);
+}
+
+.section-heading--light .section-heading__title {
+  color: var(--color-white);
+}
+
+.section-heading--light .section-heading__description {
+  color: var(--color-text-on-dark);
+}
+
+@media (max-width: 640px) {
+  .section-heading {
+    margin-bottom: var(--space-6);
+  }
+}
