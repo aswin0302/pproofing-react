@@ -1,6 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import heroVideo from '../../assets/videos/Hero-section_videos.mp4'
-import heroPoster from '../../assets/images/roof-sheet.png'
 import Button from '../../components/Button'
 import './Hero.css'
 
@@ -39,7 +38,6 @@ function Hero() {
         ref={videoRef}
         className="hero__video"
         src={heroVideo}
-        poster={heroPoster}
         autoPlay={!reducedMotion}
         loop
         muted
