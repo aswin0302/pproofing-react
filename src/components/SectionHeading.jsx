@@ -13,6 +13,7 @@ function SectionHeading({
   as: Heading = 'h2',
   light = false,
   className = '',
+  id,
 }) {
   const classes = [
     'section-heading',
@@ -26,7 +27,7 @@ function SectionHeading({
   return (
     <div className={classes}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <Heading className="section-heading__title">{title}</Heading>
+      <Heading id={id} className="section-heading__title">{title}</Heading>
       {description && <p className="section-heading__description text-lead">{description}</p>}
     </div>
   )
