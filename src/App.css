@@ -1,1 +1,14 @@
-/* App-level styles. Design tokens and global styles will be added in styles/. */
+/* App-level layout shell. Design tokens live in styles/variables.css. */
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site__main {
+  flex: 1;
+}
+
+.site__main:focus {
+  outline: none;
+}
