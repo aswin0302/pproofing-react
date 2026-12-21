@@ -1,3 +1,5 @@
+import { getProductDetail } from './productDetails'
+
 // Single source of truth for primary navigation (Header, Footer).
 // `footerLabel` overrides the label in the footer; `dropdown` marks the
 // Products entry, whose sub-links come from data/products.js.
@@ -25,6 +27,6 @@ export const company = {
   ],
 }
 
-// Product links point to the Products page until individual product detail pages
-// exist. Once they do, change this to return `/products/${slug}`.
-export const getProductLink = () => '/products'
+// Each product links to its own detail page (see data/productDetails.js);
+// unknown slugs fall back to the Products listing.
+export const getProductLink = (slug) => getProductDetail(slug)?.path ?? '/products'

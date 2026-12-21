@@ -9,8 +9,15 @@ import './ProductCard.css'
  * with ::after), so there is a single, clearly labelled tab stop per card.
  * Expects an item from src/data/products.js.
  */
-function ProductCard({ product, headingLevel: Heading = 'h3', priority = false }) {
+function ProductCard({
+  product,
+  headingLevel: Heading = 'h3',
+  priority = false,
+  to,
+  actionLabel = 'View Details',
+}) {
   const { slug, name, shortDescription, image, imageAlt, imageSize } = product
+  // `to` / `actionLabel` let a page point the card somewhere else (e.g. an enquiry link)
 
   return (
     <article className="card card--hover product-card">
@@ -27,8 +34,8 @@ function ProductCard({ product, headingLevel: Heading = 'h3', priority = false }
       <div className="product-card__body">
         <Heading className="product-card__title">{name}</Heading>
         <p className="product-card__description">{shortDescription}</p>
-        <Link to={getProductLink(slug)} className="product-card__link">
-          View Details
+        <Link to={to ?? getProductLink(slug)} className="product-card__link">
+          {actionLabel}
           <span className="sr-only"> – {name}</span>
           <ArrowRight aria-hidden="true" size={18} />
         </Link>

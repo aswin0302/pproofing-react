@@ -27,10 +27,10 @@ export const products = [
     imageSize: { width: 407, height: 268 },
     specs: [
       { label: 'Substrate (BGL and PPGL)', value: '55% Al, 43.5% Zn, 1.5% Si (ASTM A792M)' },
-      { label: 'Tensile strength', value: '300 – 550 MPa' },
+      { label: 'Tensile strength', value: '300 and 550 MPa' },
       { label: 'Coating mass', value: 'AZ 70 / AZ 150 / AZ 200' },
-      { label: 'Total coated thickness (BGL)', value: '0.35 – 0.60 TCT' },
-      { label: 'Total coated thickness (PPGL)', value: '0.25 – 0.60 TCT' },
+      { label: 'Total coated thickness (BGL)', value: '0.35 TCT to 0.60 TCT' },
+      { label: 'Total coated thickness (PPGL)', value: '0.25 TCT to 0.60 TCT' },
       { label: 'Paint systems (PPGL only)', value: 'RMP, SMP, SDP' },
     ],
     features: [],

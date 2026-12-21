@@ -1,0 +1,19 @@
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related-grid > li,
+.related-grid__item {
+  height: 100%;
+}
+
+@media (max-width: 760px) {
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+}

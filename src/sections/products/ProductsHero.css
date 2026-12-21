@@ -1,0 +1,70 @@
+/* Compact editorial hero, kept shallower than the About hero so products start high on the page */
+.products-hero {
+  padding-block: var(--space-7);
+}
+
+.products-hero__inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.products-hero__content > * + * {
+  margin-top: var(--space-4);
+}
+
+.products-hero__content > .crumbs + * {
+  margin-top: 0;
+}
+
+.products-hero__title {
+  font-size: clamp(2.25rem, 1.5rem + 2.7vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.products-hero__text {
+  max-width: 36rem;
+}
+
+.products-hero__frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.products-hero__frame::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -10px;
+  bottom: -10px;
+  width: 45%;
+  height: 45%;
+  background-color: var(--color-green);
+  border-radius: var(--radius-lg);
+}
+
+.products-hero__frame img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 1024px) {
+  .products-hero {
+    padding-block: var(--space-6);
+  }
+
+  .products-hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+/* Tablet: keep the stacked image shallow */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .products-hero__frame img {
+    aspect-ratio: 21 / 9;
+  }
+}
